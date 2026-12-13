@@ -1,6 +1,8 @@
 # Uni Connect
 
 Your campus. Your community.
+ 
+See [Campus Discovery Dashboard](docs/dashboard.md) for the latest Home page update and testing checklist.
 
 Uni Connect is a responsive Next.js website for desktop, tablet and phone browsers. The site uses Supabase Auth and PostgreSQL. Sinhala, Tamil and English are available in the interface.
 
@@ -45,3 +47,7 @@ npm.cmd run build
 ```
 
 See docs/navigation.md for browser testing. Deploy only after hosted account, moderation and responsive browser tests. Open release work is tracked in docs/phase11-security.md.
+
+## Responsive redesign
+
+React on Next.js, with one responsive site for desktop and mobile. This complete source package includes the npm lockfile, shared packages, database migrations and tests. No additional migration is required after 20261213000700. See [redesign notes](docs/redesign.md) for testing and deployment.

@@ -14,7 +14,21 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "paths": {
+      "@uc/config": [
+        "../../packages/config/index.ts"
+      ],
+      "@uc/api": [
+        "../../packages/api/index.ts"
+      ],
+      "@uc/types": [
+        "../../packages/types/index.ts"
+      ],
+      "@uc/validation": [
+        "../../packages/validation/index.ts"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",

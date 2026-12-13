@@ -8,6 +8,20 @@
     "moduleResolution": "Bundler",
     "esModuleInterop": true,
     "jsx": "preserve",
-    "isolatedModules": true
+    "isolatedModules": true,
+    "paths": {
+      "@uc/config": [
+        "./packages/config/index.ts"
+      ],
+      "@uc/api": [
+        "./packages/api/index.ts"
+      ],
+      "@uc/types": [
+        "./packages/types/index.ts"
+      ],
+      "@uc/validation": [
+        "./packages/validation/index.ts"
+      ]
+    }
   }
 }
