@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :where(button, input, textarea, select, a, summary):focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 3px;
+  }
+  :where(input:not([type="checkbox"]), select, textarea) { max-width: 100%; }
+  @media (pointer: coarse) {
+    :where(button, input, select, textarea) { min-height: 44px; }
+    :where(input:not([type="checkbox"]), select, textarea) { font-size: 16px; }
+    :where(input[type="checkbox"]) { min-height: auto; }
+  }
+  :where(button):disabled { opacity: .6; }
+}

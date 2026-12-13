@@ -1,0 +1,28 @@
+{
+  "name": "@uc/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "15",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "@types/node": "22",
+    "tailwindcss": "4",
+    "@tailwindcss/postcss": "4",
+    "postcss": "8",
+    "@uc/api": "*",
+    "@uc/config": "*",
+    "@uc/types": "*",
+    "@uc/validation": "*",
+    "zustand": "5",
+    "@tanstack/react-query": "5"
+  }
+}

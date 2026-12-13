@@ -1,0 +1,27 @@
+{
+  "name": "uni-connect",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "web": "npm run dev -w @uc/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "db": "supabase",
+    "test": "node --test tests/*.mjs",
+    "web:lan": "npm run dev -w @uc/web -- --hostname 0.0.0.0"
+  },
+  "devDependencies": {
+    "turbo": "2",
+    "typescript": "~5.9.2",
+    "supabase": "2",
+    "@electric-sql/pglite": "0.3"
+  }
+}

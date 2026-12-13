@@ -1,0 +1,15 @@
+node_modules/
+.turbo/
+.next/
+dist/
+.env*
+!.env.example
+*.tsbuildinfo
+supabase/.temp/
+supabase/.branches/
+*.log
+*.p8
+*.jks
+*.p12
+.vercel/
+next-env.d.ts

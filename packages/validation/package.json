@@ -1,0 +1,13 @@
+{
+  "name": "@uc/validation",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@uc/types": "*",
+    "zod": "4"
+  },
+  "exports": "./index.ts"
+}

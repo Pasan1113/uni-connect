@@ -1,0 +1,14 @@
+{
+  "name": "@uc/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@uc/types": "*",
+    "@uc/validation": "*",
+    "@supabase/supabase-js": "2"
+  },
+  "exports": "./index.ts"
+}
