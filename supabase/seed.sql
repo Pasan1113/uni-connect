@@ -1,1 +1,0 @@
--- Intentionally empty. Add approved institutions and coordinates before launch.
