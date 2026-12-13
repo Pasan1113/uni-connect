@@ -163,4 +163,25 @@ test('Migration and role boundaries with simulated Supabase identities', async t
  await exec(`insert into listings(owner_id,campus_id,kind,title,description,category,location,salary,working_hours,work_mode,expires_at,contact_phone,capacity)
  values (${a},${d},'job','Tutor','Evening tuition','Tutoring','Town','LKR 1500','Two hours','onsite',now()+interval '7 days','0771234567',2)`)
 
+ await exec('reset role')
+ await exec(readFileSync('supabase/migrations/20261213000700_publish_listings.sql','utf8'))
+ await exec(`set role authenticated; set request.sub=${a}`)
+ assert.equal((await scoped('listings','id',room)).rows[0].status,'pending')
+ const liveRoom=(await db.query(`insert into listings(owner_id,campus_id,kind,title,description,category,location,monthly_rent,deposit,available,latitude,longitude,capacity,takes_key_money,contact_phone)
+ values (${a},${d},'boarding','Live room','Room near campus','Room','Town',10000,0,true,7,80,2,false,'0712345678') returning id,status`)).rows[0]
+ assert.equal(liveRoom.status,'published')
+ const livePhoto=liveRoom.id+'/1.webp'
+ await exec(`insert into listing_images values ('${liveRoom.id}',1,'${livePhoto}');
+ insert into storage.objects values ('listing-images','${livePhoto}');`)
+ assert.equal((await db.query("update listings set monthly_rent=13000 where id=$1 returning status",[liveRoom.id])).rows[0].status,'published')
+ await exec(`set request.sub=${b}`)
+ assert.equal((await scoped('listings','id',liveRoom.id)).rows.length,1)
+ assert.equal((await scoped('storage.objects','name',livePhoto)).rows.length,1)
+ await denied(`insert into listing_images values ('${liveRoom.id}',2,'${liveRoom.id}/2.webp')`)
+ await exec(`reset role; update profiles set role='admin' where id=${b}; set role authenticated;`)
+ assert.equal((await db.query("select review_listing($1,'removed','Test removal') as ok",[liveRoom.id])).rows[0].ok,true)
+ await exec(`set request.sub=${a}`)
+ assert.equal((await db.query("update listings set monthly_rent=14000 where id=$1 returning status",[liveRoom.id])).rows.length,0)
+ assert.equal((await scoped('listings','id',liveRoom.id)).rows[0].status,'removed')
+
 })

@@ -264,8 +264,9 @@ export function Community({ locale, theme, onThemeChange, headerActions }: {
           </select></label>
         </div>}
         {visible.length === 0 && <p>{text.empty}</p>}
-        {visible.map(post => <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 wrap-anywhere sm:p-4 dark:border-slate-800 dark:bg-slate-900" key={post.id}>
-          <p>{typeLabels[post.kind]}{post.status === "pending" && ` · ${text.pending}`}{post.status === "resolved" && ` · ${ad.resolved}`}</p>
+        <div role="list" className="grid items-start gap-4 grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))]">
+        {visible.map(post => <article role="listitem" className={`min-w-0 space-y-2 rounded-2xl border border-slate-200 bg-white p-4 wrap-anywhere dark:border-slate-800 dark:bg-slate-900 ${editing === post.id ? "col-span-full" : ""}`} key={post.id}>
+          <p className="text-sm font-semibold text-indigo-700 dark:text-indigo-200">{typeLabels[post.kind]}{post.status === "pending" && ` · ${text.pending}`}{post.status === "resolved" && ` · ${ad.resolved}`}</p>
           <h3 className="text-lg font-bold">{post.title}</h3>
           <ListingPhotos client={db} photos={post.listing_images} title={post.title} /><p>{post.description}</p><p>{[post.category, post.location, post.item_date].filter(Boolean).join(" · ")}</p>
           {post.kind === "boarding" && <>
@@ -280,7 +281,7 @@ export function Community({ locale, theme, onThemeChange, headerActions }: {
           {(post.kind === "food" || post.kind === "supplies") && <p>{labels.price} {post.price_lkr} · {labels.hours} {post.open_hours}</p>}
           {post.contact_phone && <p>{labels.phone} <a className="font-semibold underline" href={`tel:${post.contact_phone}`}>{post.contact_phone}</a></p>}
           {(post.kind === "lost" || post.kind === "found" || post.kind === "event") && <p>{post.audience === "institution" ? labels.institution : post.audience === "campus" ? labels.campus : labels.all}</p>}
-          {post.kind === "boarding" && post.owner_id === user && ["pending","published","rejected"].includes(post.status) && <>
+          {post.kind === "boarding" && post.owner_id === user && ["pending","published"].includes(post.status) && <>
             <button type="button" aria-expanded={editing === post.id} className="me-3 underline"
               onClick={()=>{setEditing(editing === post.id ? null : post.id); setFormOpen(false);}}>{editing === post.id ? labels.cancel : labels.edit}</button>
             {editing === post.id && <ListingEditor key={post.id} locale={locale} kind="boarding" campuses={campuses}
@@ -314,20 +315,23 @@ export function Community({ locale, theme, onThemeChange, headerActions }: {
           })}>{savedIds.includes(post.id) ? ad.unsave : ad.save}</button>}
           {post.status === "published" && post.owner_id !== user && (reportedIds.includes(post.id)
             ? <p>{ad.reported}</p>
-            : <form className="mt-2 grid gap-2" onSubmit={submit(async form => {
+            : <details className="mt-2 border-t border-slate-200 pt-2 dark:border-slate-700">
+              <summary className="cursor-pointer text-sm underline">{ad.report}</summary>
+              <form className="mt-2 grid gap-2" onSubmit={submit(async form => {
                 const { error } = await db.from("reports").insert({ reporter_id:user, listing_id:post.id, reason:String(form.get("reason")).trim() });
                 if (error) throw error;
                 setReportedIds(ids => [...ids, post.id]);
               })}>
                 <label>{ad.reason}<input className="block w-full rounded border p-2" name="reason" required minLength={5} maxLength={1000} /></label>
                 <button className="justify-self-start underline" disabled={busy}>{ad.report}</button>
-              </form>)}
+              </form></details>)}
           {(post.kind === "lost" || post.kind === "found") && post.owner_id === user && ["pending","published"].includes(post.status) && <button className="underline" disabled={busy} onClick={() => void run(async () => {
             const { data, error } = await db.rpc("resolve_lost_found",{post_id:post.id});
             if (error || !data) throw error ?? new Error("Post could not be resolved");
             setPosts(items => items.map(item => item.id === post.id ? {...item,status:"resolved"} : item));
           })}>{text.resolve}</button>}
         </article>)}
+        </div>
       </>}
     </>}
     </section>

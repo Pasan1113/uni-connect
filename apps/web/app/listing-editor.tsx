@@ -101,6 +101,6 @@ export function ListingEditor({ locale, kind, campuses, campusId, current, busy,
       <input type="file" className={input} name="photos" accept="image/jpeg,image/png,image/webp" multiple={lostFound || kind==="boarding"} required={kind === "event" || shop} />
       <span className="block text-sm">{s.imageHelp}</span>
     </label>}
-    <button className="rounded-lg bg-indigo-700 p-3 font-semibold text-white" disabled={busy}>{t.post}</button>
+    <button className="rounded-lg bg-indigo-700 p-3 font-semibold text-white" disabled={busy}>{current ? s.saveChanges : s.publish}</button>
   </form>;
 }

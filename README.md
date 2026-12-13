@@ -34,7 +34,7 @@ Connect the phone to the same network and open the Network URL printed by Next.j
 
 ## Database
 
-If your existing project already has the earlier migrations through 20261213000600_community_sections.sql, there is no additional SQL to run. Existing projects on the previous release should apply only the community sections migration as described in docs/community-sections.md. For a fresh development database, apply the files in supabase/migrations in filename order, then run docs/verify.sql. Use the respective phase notes for moderation and test accounts.
+If your existing project has migrations through 20261213000600_community_sections.sql, apply only 20261213000700_publish_listings.sql for this update. Earlier releases should apply any missing migrations in order. For a fresh development database, apply the files in supabase/migrations in filename order, then run docs/verify.sql. Use the respective phase notes for moderation and test accounts.
 
 ## Verification
 
